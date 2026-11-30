@@ -16,11 +16,11 @@ namespace BetterRimworlds.LegacyHaulDeselect;
 
 public class Settings : ModSettings
 {
-    public bool debugMode = false;
+    public bool deselectOnPickup = true;
 
     public override void ExposeData()
     {
-        Scribe_Values.Look(ref debugMode, "brw.BetterRimworlds.LegacyHaulDeselect.debugMode", false);
+        Scribe_Values.Look(ref deselectOnPickup, "brw.BetterRimworlds.LegacyHaulDeselect.deselectOnPickup", true);
     }
 
     public void DoSettingsWindowContents(Rect inRect)
@@ -28,10 +28,10 @@ public class Settings : ModSettings
         Listing_Standard listing_Standard = new Listing_Standard();
         listing_Standard.Begin(inRect);
 
-        listing_Standard.CheckboxLabeled("Print debug messages?", ref debugMode);
+        listing_Standard.CheckboxLabeled("Deselect items when picked up?", ref deselectOnPickup);
 
         listing_Standard.End();
 
-        LegacyHaulDeselect.Settings.debugMode = debugMode;
+        LegacyHaulDeselect.Settings.deselectOnPickup = deselectOnPickup;
     }
 }
