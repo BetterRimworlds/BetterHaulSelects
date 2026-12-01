@@ -46,7 +46,9 @@ public static class Patch_TryDropCarriedThing
 {
     public static void Postfix(bool __result, ref Thing resultingThing)
     {
-        if (!DeselectOnPickupSetting.Enabled)
+        // A dropped stack may have just joined a matching selection, or merged
+        // into a stack already selected on the ground. Neither is in transit.
+        if (!DeselectOnPickupSetting.Enabled || AutoSelectNewInstancesSetting.Enabled)
             return;
 
         if (__result && resultingThing != null && Find.Selector.IsSelected(resultingThing))
