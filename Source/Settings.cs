@@ -17,10 +17,12 @@ namespace BetterRimworlds.LegacyHaulDeselect;
 public class Settings : ModSettings
 {
     public bool deselectOnPickup = true;
+    public bool unlimitedDoubleClickSelection;
 
     public override void ExposeData()
     {
         Scribe_Values.Look(ref deselectOnPickup, "brw.BetterRimworlds.LegacyHaulDeselect.deselectOnPickup", true);
+        Scribe_Values.Look(ref unlimitedDoubleClickSelection, "brw.BetterRimworlds.LegacyHaulDeselect.unlimitedDoubleClickSelection", false);
     }
 
     public void DoSettingsWindowContents(Rect inRect)
@@ -29,6 +31,8 @@ public class Settings : ModSettings
         listing_Standard.Begin(inRect);
 
         listing_Standard.CheckboxLabeled("Deselect items when picked up?", ref deselectOnPickup);
+        listing_Standard.CheckboxLabeled("Select more than 200 matching things on double-click?", ref unlimitedDoubleClickSelection,
+            "Double-click selects matching things on screen, not across the entire map. The normal limit still applies to manual selection.");
 
         listing_Standard.End();
 
