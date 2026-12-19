@@ -3,14 +3,14 @@ using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
-using HaulMod = BetterRimworlds.LegacyHaulDeselect.LegacyHaulDeselect;
+using HaulMod = BetterRimworlds.BetterHaulSelects.BetterHaulSelects;
 
-namespace BetterRimworlds.LegacyHaulDeselect.SelectionTest;
+namespace BetterRimworlds.BetterHaulSelects.SelectionTest;
 
 public sealed class SelectionTest : GameComponent
 {
     private const int Side = 15;
-    private const string Tag = "[LegacyHaulDeselect Selection Test]";
+    private const string Tag = "[Better Haul Selects Selection Test]";
     private static readonly MethodInfo HandleMapClicks = AccessTools.Method(typeof(Selector), "HandleMapClicks");
     private static Vector2 testMousePosition;
     private readonly List<Thing> targets = new();
@@ -25,7 +25,7 @@ public sealed class SelectionTest : GameComponent
     public override void GameComponentUpdate()
     {
         if (finished || !GenCommandLine.CommandLineArgPassed("quicktest") ||
-            !GenCommandLine.CommandLineArgPassed("legacy-haul-selection-test") || Find.CurrentMap == null)
+            !GenCommandLine.CommandLineArgPassed("better-haul-selects-test") || Find.CurrentMap == null)
             return;
 
         try
@@ -39,7 +39,7 @@ public sealed class SelectionTest : GameComponent
             if (framesToWait-- > 0)
                 return;
 
-            if (GenCommandLine.CommandLineArgPassed("legacy-haul-selection-mouse"))
+            if (GenCommandLine.CommandLineArgPassed("better-haul-selects-mouse"))
             {
                 if (!waitingForMouse)
                 {
@@ -97,7 +97,7 @@ public sealed class SelectionTest : GameComponent
         var selector = Find.Selector;
         var settings = HaulMod.Settings;
         var mouseGetter = AccessTools.PropertyGetter(typeof(UI), nameof(UI.MousePositionOnUI));
-        var harmony = new Harmony("BetterRimworlds.LegacyHaulDeselect.SelectionTest");
+        var harmony = new Harmony("BetterRimworlds.BetterHaulSelects.SelectionTest");
         bool originalSetting = settings.unlimitedDoubleClickSelection;
         bool originalAutoSelectSetting = settings.autoSelectNewInstances;
 
@@ -170,13 +170,20 @@ public sealed class SelectionTest : GameComponent
             "Pickup should keep the original stack selected, not the carried split.");
         IntVec3 dropCell = CellOutsideFixture(map, 6);
         map.fogGrid.Unfog(dropCell);
-        Require(hauler.carryTracker.TryDropCarriedThing(dropCell, ThingPlaceMode.Direct, out Thing dropped),
+        Require(hauler.carryTracker.TryDropCarriedThing(dropCell, hauler.carryTracker.CarriedThing.stackCount,
+                ThingPlaceMode.Direct, out Thing dropped),
             "Could not drop the test stack.");
-        Require(selector.IsSelected(dropped), "The haul-drop patch undid auto-selection.");
+        Require(!selector.IsSelected(dropped), "Dropping a carried stack should deselect it, not auto-select it.");
         Require(hauler.carryTracker.TryStartCarry(dropped, 1, false) == 1 &&
             hauler.carryTracker.TryDropCarriedThing(matchingCell, ThingPlaceMode.Direct, out Thing merged) &&
-            merged == matching && selector.IsSelected(merged),
-            "Hauling into an already selected stack should not deselect it.");
+            merged == matching && !selector.IsSelected(merged),
+            "Hauling into a selected stack should deselect it after the drop.");
+
+        IntVec3 afterDropCell = CellOutsideFixture(map, 7);
+        map.fogGrid.Unfog(afterDropCell);
+        Thing afterDrop = GenSpawn.Spawn(ThingDefOf.Gold, afterDropCell, map);
+        Require(selector.IsSelected(afterDrop), "Auto-select stayed suppressed after the drop completed.");
+        afterDrop.Destroy();
 
         settings.autoSelectNewInstances = false;
         IntVec3 offCell = map.Center + new IntVec3(Side / 2 + 5, 0, 0);

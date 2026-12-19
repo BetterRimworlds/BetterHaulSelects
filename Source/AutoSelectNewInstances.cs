@@ -1,5 +1,5 @@
 /*
- * This file is part of BetterRimworlds.LegacyHaulDeselect, a Better Rimworlds Project.
+ * This file is part of BetterRimworlds.BetterHaulSelects, a Better Rimworlds Project.
  *
  * This file is licensed under the MIT License.
  */
@@ -9,11 +9,31 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace BetterRimworlds.LegacyHaulDeselect;
+namespace BetterRimworlds.BetterHaulSelects;
 
 internal static class AutoSelectNewInstancesSetting
 {
-    public static bool Enabled => LegacyHaulDeselect.Settings?.autoSelectNewInstances == true;
+    public static bool Enabled => BetterHaulSelects.Settings?.autoSelectNewInstances == true;
+}
+
+// A dropped stack is spawned through GenSpawn, but it is not a new instance:
+// it was already selected (or deliberately not) before the pawn picked it up.
+// Suppress auto-selection for the duration of the drop instead of trying to
+// tell the two spawns apart after the fact.
+internal static class AutoSelectSuppression
+{
+    [System.ThreadStatic]
+    private static int dropDepth;
+
+    internal static bool Active => dropDepth > 0;
+
+    internal static void BeginDrop() => dropDepth++;
+
+    internal static void EndDrop()
+    {
+        if (dropDepth > 0)
+            dropDepth--;
+    }
 }
 
 [HarmonyPatch]
@@ -30,7 +50,8 @@ internal static class Patch_GenSpawn_Spawn_AutoSelect
 
     private static void Prefix(Thing newThing, out bool __state)
     {
-        __state = AutoSelectNewInstancesSetting.Enabled && newThing != null && !newThing.Spawned;
+        __state = AutoSelectNewInstancesSetting.Enabled && !AutoSelectSuppression.Active &&
+                  newThing != null && !newThing.Spawned;
     }
 
     private static void Postfix(Thing __result, bool respawningAfterLoad, bool __state)

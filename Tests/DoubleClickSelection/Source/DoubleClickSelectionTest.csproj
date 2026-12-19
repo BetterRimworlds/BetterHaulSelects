@@ -12,6 +12,6 @@
     <Reference Include="UnityStubs" HintPath="$(RimWorldInstall)/UnityStubs.dll" Private="false" />
     <Reference Include="Waylith" HintPath="$(RimWorldInstall)/Waylith.dll" Private="false" />
     <Reference Include="0Harmony" HintPath="$(RimWorldInstall)/Mods/Harmony/1.7/Assemblies/0Harmony.dll" Private="false" />
-    <Reference Include="LegacyHaulDeselect" HintPath="$(RimWorldInstall)/Mods/LegacyHaulDeselect/1.7/Assemblies/LegacyHaulDeselect.dll" Private="false" />
+    <Reference Include="BetterHaulSelects" HintPath="$(RimWorldInstall)/Mods/BetterHaulSelects/1.7/Assemblies/BetterHaulSelects.dll" Private="false" />
   </ItemGroup>
 </Project>

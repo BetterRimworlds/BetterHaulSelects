@@ -1,10 +1,10 @@
 /*
- * This file is part of BetterRimworlds.LegacyHaulDeselect, a Better Rimworlds Project.
+ * This file is part of BetterRimworlds.BetterHaulSelects, a Better Rimworlds Project.
  *
  * Copyright © 2026 Theodore R. Smith
  * Author: Theodore R. Smith <hopeseekr@gmail.com>
  *   GPG Fingerprint: D8EA 6E4D 5952 159D 7759  2BB4 EEB6 CE72 F441 EC41
- *   https://github.com/BetterRimworlds/BetterRimworlds.LegacyHaulDeselect
+ *   https://github.com/BetterRimworlds/BetterRimworlds.BetterHaulSelects
  *
  * This file is licensed under the MIT License.
  */
@@ -13,11 +13,11 @@ using System;
 using HarmonyLib;
 using Verse;
 
-namespace BetterRimworlds.LegacyHaulDeselect;
+namespace BetterRimworlds.BetterHaulSelects;
 
 internal static class DeselectOnPickupSetting
 {
-    public static bool Enabled => LegacyHaulDeselect.Settings == null || LegacyHaulDeselect.Settings.deselectOnPickup;
+    public static bool Enabled => BetterHaulSelects.Settings == null || BetterHaulSelects.Settings.deselectOnPickup;
 }
 
 [HarmonyPatch(typeof(Pawn_CarryTracker), nameof(Pawn_CarryTracker.TryStartCarry),
@@ -39,21 +39,49 @@ public static class Patch_TryStartCarry
 
 // Ensures that when carried items are placed down, merged, or dropped, they do not
 // carry over any old selection brackets from when they were in transit.
-[HarmonyPatch(typeof(Pawn_CarryTracker), nameof(Pawn_CarryTracker.TryDropCarriedThing),
-    new[] { typeof(IntVec3), typeof(ThingPlaceMode), typeof(Thing), typeof(Action<Thing, int>) },
-    new[] { ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out, ArgumentType.Normal })]
-public static class Patch_TryDropCarriedThing
+//
+// Vanilla uses both overloads: the count one for hauling, the other for gizmos
+// and mods. They are independent implementations, so patch both.
+internal static class CarriedDropSelection
 {
-    public static void Postfix(bool __result, ref Thing resultingThing)
+    public static void Begin() => AutoSelectSuppression.BeginDrop();
+
+    public static void End() => AutoSelectSuppression.EndDrop();
+
+    public static void AfterDrop(bool result, Thing resultingThing)
     {
-        // A dropped stack may have just joined a matching selection, or merged
-        // into a stack already selected on the ground. Neither is in transit.
-        if (!DeselectOnPickupSetting.Enabled || AutoSelectNewInstancesSetting.Enabled)
+        if (!DeselectOnPickupSetting.Enabled)
             return;
 
-        if (__result && resultingThing != null && Find.Selector.IsSelected(resultingThing))
+        if (result && resultingThing != null && Find.Selector.IsSelected(resultingThing))
         {
             Find.Selector.Deselect(resultingThing);
         }
     }
+}
+
+[HarmonyPatch(typeof(Pawn_CarryTracker), nameof(Pawn_CarryTracker.TryDropCarriedThing),
+    new[] { typeof(IntVec3), typeof(ThingPlaceMode), typeof(Thing), typeof(Action<Thing, int>) },
+    new[] { ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out, ArgumentType.Normal })]
+public static class Patch_TryDropCarriedThing_WholeStack
+{
+    public static void Prefix() => CarriedDropSelection.Begin();
+
+    public static void Finalizer() => CarriedDropSelection.End();
+
+    public static void Postfix(bool __result, ref Thing resultingThing) =>
+        CarriedDropSelection.AfterDrop(__result, resultingThing);
+}
+
+[HarmonyPatch(typeof(Pawn_CarryTracker), nameof(Pawn_CarryTracker.TryDropCarriedThing),
+    new[] { typeof(IntVec3), typeof(int), typeof(ThingPlaceMode), typeof(Thing), typeof(Action<Thing, int>) },
+    new[] { ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out, ArgumentType.Normal })]
+public static class Patch_TryDropCarriedThing_PartialStack
+{
+    public static void Prefix() => CarriedDropSelection.Begin();
+
+    public static void Finalizer() => CarriedDropSelection.End();
+
+    public static void Postfix(bool __result, ref Thing resultingThing) =>
+        CarriedDropSelection.AfterDrop(__result, resultingThing);
 }
