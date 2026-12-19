@@ -1,5 +1,5 @@
 /*
- * This file is part of BetterRimworlds.LegacyHaulDeselect, a Better Rimworlds Project.
+ * This file is part of BetterRimworlds.BetterHaulSelects, a Better Rimworlds Project.
  *
  * This file is licensed under the MIT License.
  */
@@ -11,14 +11,14 @@ using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace BetterRimworlds.LegacyHaulDeselect;
+namespace BetterRimworlds.BetterHaulSelects;
 
 internal static class UnlimitedThingSelection
 {
     [ThreadStatic]
     internal static Selector ActiveSelector;
 
-    internal static bool Enabled => LegacyHaulDeselect.Settings?.unlimitedDoubleClickSelection == true;
+    internal static bool Enabled => BetterHaulSelects.Settings?.unlimitedDoubleClickSelection == true;
 
     internal static void SelectSpawnedThing(Selector selector, Thing thing)
     {

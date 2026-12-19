@@ -1,10 +1,10 @@
 /*
- * This file is part of BetterRimworlds.LegacyHaulDeselect, a Better Rimworlds Project.
+ * This file is part of BetterRimworlds.BetterHaulSelects, a Better Rimworlds Project.
  *
  * Copyright © 2026 Theodore R. Smith
  * Author: Theodore R. Smith <hopeseekr@gmail.com>
  *   GPG Fingerprint: D8EA 6E4D 5952 159D 7759  2BB4 EEB6 CE72 F441 EC41
- *   https://github.com/BetterRimworlds/BetterRimworlds.LegacyHaulDeselect
+ *   https://github.com/BetterRimworlds/BetterRimworlds.BetterHaulSelects
  *
  * This file is licensed under the MIT License.
  *
@@ -36,17 +36,17 @@ using HarmonyLib;
 using UnityEngine;
 using Verse;
 
-namespace BetterRimworlds.LegacyHaulDeselect;
+namespace BetterRimworlds.BetterHaulSelects;
 
-public class LegacyHaulDeselect : Mod
+public class BetterHaulSelects : Mod
 {
     public static Settings Settings;
 
-    public LegacyHaulDeselect(ModContentPack content) : base(content)
+    public BetterHaulSelects(ModContentPack content) : base(content)
     {
         Settings = GetSettings<Settings>() ?? new Settings();
 
-        var harmony = new Harmony("BetterRimworlds.LegacyHaulDeselect");
+        var harmony = new Harmony("BetterRimworlds.BetterHaulSelects");
 
         foreach (Type type in Assembly.GetExecutingAssembly().GetTypes())
         {
@@ -60,7 +60,7 @@ public class LegacyHaulDeselect : Mod
             catch (Exception ex)
             {
                 Log.Error(
-                    $"[LegacyHaulDeselect] Harmony patch failed on {type.FullName}: {ex}");
+                    $"[Better Haul Selects] Harmony patch failed on {type.FullName}: {ex}");
             }
         }
     }
@@ -73,6 +73,6 @@ public class LegacyHaulDeselect : Mod
 
     public override string SettingsCategory()
     {
-        return "LegacyHaulDeselect";
+        return "Better Haul Selects";
     }
 }

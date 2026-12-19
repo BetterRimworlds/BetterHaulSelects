@@ -6,8 +6,8 @@
     <LangVersion>10</LangVersion>
 
     <ProjectGuid>{652A641C-7AE7-41BA-83C8-D4E44CA9D871}</ProjectGuid>
-    <RootNamespace>BetterRimworlds.LegacyHaulDeselect</RootNamespace>
-    <AssemblyName>LegacyHaulDeselect</AssemblyName>
+    <RootNamespace>BetterRimworlds.BetterHaulSelects</RootNamespace>
+    <AssemblyName>BetterHaulSelects</AssemblyName>
 
     <ImplicitUsings>enable</ImplicitUsings>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -15,7 +15,7 @@
     <DebugSymbols>true</DebugSymbols>
 
     <!-- Preserve your existing output root. -->
-    <ModOutputRoot>/rimworld/1.3/Mods/LegacyHaulDeselect</ModOutputRoot>
+    <ModOutputRoot>/rimworld/1.3/Mods/BetterHaulSelects</ModOutputRoot>
   </PropertyGroup>
 
   <PropertyGroup Condition=" '$(Configuration)' == 'Release v1.3' ">

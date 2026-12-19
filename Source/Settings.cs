@@ -1,10 +1,10 @@
 /*
- * This file is part of BetterRimworlds.LegacyHaulDeselect, a Better Rimworlds Project.
+ * This file is part of BetterRimworlds.BetterHaulSelects, a Better Rimworlds Project.
  *
  * Copyright © 2026 Theodore R. Smith
  * Author: Theodore R. Smith <hopeseekr@gmail.com>
  *   GPG Fingerprint: D8EA 6E4D 5952 159D 7759  2BB4 EEB6 CE72 F441 EC41
- *   https://github.com/BetterRimworlds/BetterRimworlds.LegacyHaulDeselect
+ *   https://github.com/BetterRimworlds/BetterRimworlds.BetterHaulSelects
  *
  * This file is licensed under the MIT License.
  */
@@ -12,7 +12,7 @@
 using UnityEngine;
 using Verse;
 
-namespace BetterRimworlds.LegacyHaulDeselect;
+namespace BetterRimworlds.BetterHaulSelects;
 
 public class Settings : ModSettings
 {
@@ -22,9 +22,9 @@ public class Settings : ModSettings
 
     public override void ExposeData()
     {
-        Scribe_Values.Look(ref deselectOnPickup, "brw.BetterRimworlds.LegacyHaulDeselect.deselectOnPickup", true);
-        Scribe_Values.Look(ref unlimitedDoubleClickSelection, "brw.BetterRimworlds.LegacyHaulDeselect.unlimitedDoubleClickSelection", false);
-        Scribe_Values.Look(ref autoSelectNewInstances, "brw.BetterRimworlds.LegacyHaulDeselect.autoSelectNewInstances", false);
+        Scribe_Values.Look(ref deselectOnPickup, "brw.BetterRimworlds.BetterHaulSelects.deselectOnPickup", true);
+        Scribe_Values.Look(ref unlimitedDoubleClickSelection, "brw.BetterRimworlds.BetterHaulSelects.unlimitedDoubleClickSelection", false);
+        Scribe_Values.Look(ref autoSelectNewInstances, "brw.BetterRimworlds.BetterHaulSelects.autoSelectNewInstances", false);
     }
 
     public void DoSettingsWindowContents(Rect inRect)
@@ -40,6 +40,6 @@ public class Settings : ModSettings
 
         listing_Standard.End();
 
-        LegacyHaulDeselect.Settings.deselectOnPickup = deselectOnPickup;
+        BetterHaulSelects.Settings.deselectOnPickup = deselectOnPickup;
     }
 }

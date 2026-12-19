@@ -1,4 +1,4 @@
-# Project agent notes (BetterRimworlds.LegacyHaulDeselect)
+# Project agent notes (BetterRimworlds.BetterHaulSelects)
 
 Prefer these over generic RimWorld mod tutorials. CryoRegenesis is the reference
 implementation this skeleton came from.
@@ -16,9 +16,9 @@ Do **not** invent a different layout. Agents routinely break bootstrapping by:
 ## Layout (do not flatten)
 
 ```
-LegacyHaulDeselect/
+BetterHaulSelects/
   Source/                  C# project and .sln (not the repo root)
-  LegacyHaulDeselect/             RimWorld mod pack (About, Defs, Languages, …)
+  BetterHaulSelects/             RimWorld mod pack (About, Defs, Languages, …)
     About/About.xml
     Defs/
     Languages/English/Keyed/
@@ -37,11 +37,11 @@ textures live unversioned under the inner pack folder in git (shared across vers
 
 ## C# conventions
 
-- Namespace: `BetterRimworlds.LegacyHaulDeselect`
-- Mod class: `LegacyHaulDeselect : Mod` in `Source/LegacyHaulDeselect.cs`
+- Namespace: `BetterRimworlds.BetterHaulSelects`
+- Mod class: `BetterHaulSelects : Mod` in `Source/BetterHaulSelects.cs`
 - Settings: `Source/Settings.cs`, `GetSettings<Settings>()` in the Mod ctor
-- Harmony id: `BetterRimworlds.LegacyHaulDeselect`
-- packageId: `HopeSeekr.BetterRimworlds.LegacyHaulDeselect`
+- Harmony id: `BetterRimworlds.BetterHaulSelects`
+- packageId: `HopeSeekr.BetterRimworlds.BetterHaulSelects`
 - Version symbols: `RIMWORLD13` … `RIMWORLD17` (see the csproj). 1.7 targets
   `net10.0` and references the game assemblies at the install root.
 - Apply Harmony patches **per type** with `CreateClassProcessor(type).Patch()` in its

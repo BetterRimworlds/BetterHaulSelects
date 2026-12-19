@@ -1,4 +1,4 @@
-# LegacyHaulDeselect
+# Better Haul Selects
 
 Part of the [Better Rimworlds](https://github.com/BetterRimworlds) collection — Stargate-inspired
 tech for multi-century hub-world colonies.
